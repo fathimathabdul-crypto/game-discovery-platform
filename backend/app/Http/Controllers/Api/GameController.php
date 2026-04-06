@@ -69,7 +69,6 @@ class GameController extends Controller
             ->findOrFail($id);
 
         $game->delete();
-
         return response()->json(['message' => 'Deleted']);
     }
 

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import api from "@/lib/api"
+import RecommendedForYou from '@/components/RecommendedForYou'
 
 type Platform = {
   id: number
@@ -342,6 +343,9 @@ export default function Home() {
             ))}
           </select>
         </div>
+
+        {/* RECOMMENDED FOR YOU */}
+        <RecommendedForYou enabled={authChecked} />
 
         {/* GAME GRID */}
         {isLoading && <p style={{ color: "#9ca3af" }}>Loading games...</p>}

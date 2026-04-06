@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\AuthController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\GenreController;
+use App\Http\Controllers\RecommendationController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -18,7 +19,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Auth
     Route::get('/user', function (Request $request) {
-        return $request->user(); 
+        return $request->user();
     });
     Route::post('/logout', [AuthController::class, 'logout']);
 
@@ -26,7 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('platforms', PlatformController::class);
 
     // Games
-    Route::apiResource('games', GameController::class); 
+    Route::apiResource('games', GameController::class);
     Route::get('/my-games', [GameController::class, 'myGames']);
 
     // Reviews
@@ -37,4 +38,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/favorites', [FavoriteController::class, 'index']);
     Route::post('/favorites/{game}', [FavoriteController::class, 'store']);
     Route::delete('/favorites/{game}', [FavoriteController::class, 'destroy']);
+
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/recommendations', [RecommendationController::class, 'index']);
+    });
+
+    Route::get('/recommendations/unsubscribe/{token}', [RecommendationController::class, 'unsubscribe']);
 });
