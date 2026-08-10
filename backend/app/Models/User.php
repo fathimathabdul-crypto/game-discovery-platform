@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -13,11 +12,13 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'password'
+        'password',
+        'email_subscribed',
+        'unsubscribe_token',
     ];
 
     protected $hidden = [
-        'password'
+        'password',
     ];
 
     public function games()
@@ -28,5 +29,10 @@ class User extends Authenticatable
     public function favorites()
     {
         return $this->belongsToMany(Game::class, 'favorites');
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
     }
 }
